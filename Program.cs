@@ -46,10 +46,16 @@ try
 
     //--Repositories-------------------------------------------------------
     builder.Services.AddScoped<IUserRepository, UserRepository>();
+    builder.Services.AddScoped<IMaintenanceCategoryRepository, MaintenanceCategoryRepository>();
+    builder.Services.AddScoped<IUnitRepository, UnitRepository>();
+    builder.Services.AddScoped<IMaintenanceRequestRepository, MaintenanceRequestRepository>();
 
     //--Services-----------------------------------------------------------
     builder.Services.AddScoped<IAuthService, AuthService>();
     builder.Services.AddScoped<IUserService, UserService>();
+    builder.Services.AddScoped<IMaintenanceCategoryService, MaintenanceCategoryService>();
+    builder.Services.AddScoped<IUnitService, UnitService>();
+    builder.Services.AddScoped<IMaintenanceRequestService, MaintenanceRequestService>();
 
     //--JWT Authentication-----------------------------------------------------------
     var jwtSettings = builder.Configuration.GetSection("JwtSettings");
@@ -96,6 +102,16 @@ try
                 factory: _ => new FixedWindowRateLimiterOptions
                 {
                     PermitLimit = 10,
+                    Window = TimeSpan.FromMinutes(1),
+                    QueueLimit = 0
+                }));
+
+        options.AddPolicy("request", context =>
+            RateLimitPartition.GetFixedWindowLimiter(
+                partitionKey: context.User.Identity?.Name ?? context.Connection.RemoteIpAddress?.ToString() ?? "anonymous",
+                factory: _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = 5,
                     Window = TimeSpan.FromMinutes(1),
                     QueueLimit = 0
                 }));

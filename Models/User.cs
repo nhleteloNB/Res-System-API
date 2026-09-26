@@ -42,5 +42,6 @@ namespace ResAPI.Models
 
         public ICollection<MaintenanceRequest> AssignedRequests {get; set;} = new List<MaintenanceRequest>();
         public ICollection<LaundryRequest> AssignedLaundryRequests {get; set;} = new List<LaundryRequest>();
+        public ICollection<Announcement> Announcements {get; set;} = new List<Announcement>();
     }
 }

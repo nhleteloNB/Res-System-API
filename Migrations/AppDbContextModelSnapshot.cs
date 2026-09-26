@@ -22,6 +22,71 @@ namespace ResAPI.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("ResAPI.Models.Announcement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("CreatedByStaffId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset>("PublishFromUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedByStaffId");
+
+                    b.ToTable("Announcements");
+                });
+
+            modelBuilder.Entity("ResAPI.Models.Information", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("Section")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Informations");
+                });
+
             modelBuilder.Entity("ResAPI.Models.LaundryRequest", b =>
                 {
                     b.Property<int>("Id")
@@ -245,6 +310,17 @@ namespace ResAPI.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("ResAPI.Models.Announcement", b =>
+                {
+                    b.HasOne("ResAPI.Models.User", "CreatedByStaff")
+                        .WithMany("Announcements")
+                        .HasForeignKey("CreatedByStaffId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CreatedByStaff");
+                });
+
             modelBuilder.Entity("ResAPI.Models.LaundryRequest", b =>
                 {
                     b.HasOne("ResAPI.Models.User", "AssignedWasher")
@@ -315,6 +391,8 @@ namespace ResAPI.Migrations
 
             modelBuilder.Entity("ResAPI.Models.User", b =>
                 {
+                    b.Navigation("Announcements");
+
                     b.Navigation("AssignedLaundryRequests");
 
                     b.Navigation("AssignedRequests");

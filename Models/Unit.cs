@@ -13,5 +13,6 @@ namespace ResAPI.Models
         public string FloorLevel { get; set; } = "";
 
         public ICollection<MaintenanceRequest> MaintenanceRequests { get; set; } = new List<MaintenanceRequest>();
+        public ICollection<LaundryRequest> LaundryRequests { get; set; } = new List<LaundryRequest>();
     }
 }

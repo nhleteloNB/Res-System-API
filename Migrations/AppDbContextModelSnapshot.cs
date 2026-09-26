@@ -22,6 +22,80 @@ namespace ResAPI.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("ResAPI.Models.LaundryRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset?>("AssignedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("AssignedWasherId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset?>("CollectedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("DroppedOffAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("ReadyAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ReferenceNumber")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int?>("SlotId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("UnitId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset?>("WashingStartedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssignedWasherId");
+
+                    b.HasIndex("SlotId");
+
+                    b.HasIndex("UnitId");
+
+                    b.ToTable("LaundryRequests");
+                });
+
+            modelBuilder.Entity("ResAPI.Models.LaundrySlot", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("WasherNumber")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LaundrySlots");
+                });
+
             modelBuilder.Entity("ResAPI.Models.MaintenanceCategory", b =>
                 {
                     b.Property<int>("Id")
@@ -171,6 +245,31 @@ namespace ResAPI.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("ResAPI.Models.LaundryRequest", b =>
+                {
+                    b.HasOne("ResAPI.Models.User", "AssignedWasher")
+                        .WithMany("AssignedLaundryRequests")
+                        .HasForeignKey("AssignedWasherId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("ResAPI.Models.LaundrySlot", "LaundrySlot")
+                        .WithMany("LaundryRequests")
+                        .HasForeignKey("SlotId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("ResAPI.Models.Unit", "Unit")
+                        .WithMany("LaundryRequests")
+                        .HasForeignKey("UnitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AssignedWasher");
+
+                    b.Navigation("LaundrySlot");
+
+                    b.Navigation("Unit");
+                });
+
             modelBuilder.Entity("ResAPI.Models.MaintenanceRequest", b =>
                 {
                     b.HasOne("ResAPI.Models.User", "Technician")
@@ -197,6 +296,11 @@ namespace ResAPI.Migrations
                     b.Navigation("Technician");
                 });
 
+            modelBuilder.Entity("ResAPI.Models.LaundrySlot", b =>
+                {
+                    b.Navigation("LaundryRequests");
+                });
+
             modelBuilder.Entity("ResAPI.Models.MaintenanceCategory", b =>
                 {
                     b.Navigation("MaintenanceRequests");
@@ -204,11 +308,15 @@ namespace ResAPI.Migrations
 
             modelBuilder.Entity("ResAPI.Models.Unit", b =>
                 {
+                    b.Navigation("LaundryRequests");
+
                     b.Navigation("MaintenanceRequests");
                 });
 
             modelBuilder.Entity("ResAPI.Models.User", b =>
                 {
+                    b.Navigation("AssignedLaundryRequests");
+
                     b.Navigation("AssignedRequests");
                 });
 #pragma warning restore 612, 618

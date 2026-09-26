@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using ResAPI.DTOs;
 using ResAPI.Models;
 using ResAPI.Services.Interfaces;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace ResAPI.Controllers
 {
@@ -49,8 +50,8 @@ namespace ResAPI.Controllers
             return Ok(request);
         }
 
+        [EnableRateLimiting("Request")]
         [HttpPost]
-        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Create(
             [FromBody] CreateLaundryRequestDTO dto)
         {

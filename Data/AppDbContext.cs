@@ -11,6 +11,8 @@ namespace ResAPI.Data
         public DbSet<MaintenanceCategory> Categories => Set<MaintenanceCategory>();
         public DbSet<Unit> Units => Set<Unit>();
         public DbSet<MaintenanceRequest> MaintenanceRequests => Set<MaintenanceRequest>();
+        public DbSet<LaundrySlot> LaundrySlots => Set<LaundrySlot>();
+        public DbSet<LaundryRequest> LaundryRequests => Set<LaundryRequest>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -41,6 +43,10 @@ namespace ResAPI.Data
             modelBuilder.Entity<MaintenanceRequest>()
                 .Property(m => m.Status)
                 .HasConversion<string>();
+
+            modelBuilder.Entity<LaundryRequest>()
+                .Property(l => l.Status)
+                .HasConversion<string>();
             
             // MaintenanceRequest -> Unit (many-to-one)
             modelBuilder.Entity<MaintenanceRequest>()
@@ -62,6 +68,27 @@ namespace ResAPI.Data
                 .WithMany(u => u.AssignedRequests)
                 .HasForeignKey(m => m.AssignedTechnicianId)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            // LaundryRequest -> Unit (many-to-one)
+            modelBuilder.Entity<LaundryRequest>()
+                .HasOne(l => l.Unit)
+                .WithMany(u => u.LaundryRequests)
+                .HasForeignKey(l => l.UnitId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // LaundryRequest -> LaundrySlot (many-to-one)
+            modelBuilder.Entity<LaundryRequest>()
+                .HasOne(l => l.LaundrySlot)
+                .WithMany(s => s.LaundryRequests)
+                .HasForeignKey(l => l.SlotId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            // LaundryRequest -> Washer/User (many-to-one)
+            modelBuilder.Entity<LaundryRequest>()
+            .HasOne(l => l.AssignedWasher)
+            .WithMany(u => u.AssignedLaundryRequests)
+            .HasForeignKey(l => l.AssignedWasherId)
+            .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }

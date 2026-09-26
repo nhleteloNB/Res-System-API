@@ -18,7 +18,7 @@ namespace ResAPI.Controllers
             => _service = service;
 
         [HttpGet]
-        [Authorize(Roles = "Admin,Owner")]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> GetAll(
             [FromQuery] int page = 1,
             [FromQuery] int pageSize = 10)
@@ -35,7 +35,7 @@ namespace ResAPI.Controllers
         }
 
         [HttpGet("{id:int}")]
-        [Authorize(Roles = "Admin,Owner")]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> GetById(int id)
         {
             var request = await _service.GetByIdAsync(id);
@@ -50,7 +50,7 @@ namespace ResAPI.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin,Owner")]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Create(
             [FromBody] CreateMaintenanceRequestDTO dto)
         {
@@ -63,7 +63,7 @@ namespace ResAPI.Controllers
         }
 
         [HttpPatch("{id:int}")]
-        [Authorize(Roles = "Admin,Owner,Technician")]
+        [Authorize(Roles = "Admin,Manager,Technician")]
         public async Task<IActionResult> Update(
             int id,
             [FromBody] UpdateMaintenanceRequestDTO dto)
@@ -108,7 +108,7 @@ namespace ResAPI.Controllers
         }
 
         [HttpGet("unit/{unitId:int}")]
-        [Authorize(Roles = "Admin,Owner")]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> GetAllForUnit(
             int unitId,
             [FromQuery] int page = 1,

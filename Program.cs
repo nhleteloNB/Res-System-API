@@ -49,6 +49,8 @@ try
     builder.Services.AddScoped<IMaintenanceCategoryRepository, MaintenanceCategoryRepository>();
     builder.Services.AddScoped<IUnitRepository, UnitRepository>();
     builder.Services.AddScoped<IMaintenanceRequestRepository, MaintenanceRequestRepository>();
+    builder.Services.AddScoped<ILaundryRequestRepository, LaundryRequestRepository>();
+    builder.Services.AddScoped<ILaundrySlotRepository, LaundrySlotRepository>();
 
     //--Services-----------------------------------------------------------
     builder.Services.AddScoped<IAuthService, AuthService>();
@@ -56,6 +58,8 @@ try
     builder.Services.AddScoped<IMaintenanceCategoryService, MaintenanceCategoryService>();
     builder.Services.AddScoped<IUnitService, UnitService>();
     builder.Services.AddScoped<IMaintenanceRequestService, MaintenanceRequestService>();
+    builder.Services.AddScoped<ILaundryRequestService, LaundryRequestService>();
+    builder.Services.AddScoped<ILaundrySlotService, LaundrySlotService>();
 
     //--JWT Authentication-----------------------------------------------------------
     var jwtSettings = builder.Configuration.GetSection("JwtSettings");

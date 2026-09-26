@@ -13,6 +13,8 @@ namespace ResAPI.Data
         public DbSet<MaintenanceRequest> MaintenanceRequests => Set<MaintenanceRequest>();
         public DbSet<LaundrySlot> LaundrySlots => Set<LaundrySlot>();
         public DbSet<LaundryRequest> LaundryRequests => Set<LaundryRequest>();
+        public DbSet<Announcement> Announcements => Set<Announcement>();
+        public DbSet<Information> Informations => Set<Information>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -46,6 +48,14 @@ namespace ResAPI.Data
 
             modelBuilder.Entity<LaundryRequest>()
                 .Property(l => l.Status)
+                .HasConversion<string>();
+
+            modelBuilder.Entity<Announcement>()
+                .Property(a => a.Category)
+                .HasConversion<string>();
+            
+            modelBuilder.Entity<Information>()
+                .Property(i => i.Section)
                 .HasConversion<string>();
             
             // MaintenanceRequest -> Unit (many-to-one)
@@ -89,6 +99,13 @@ namespace ResAPI.Data
             .WithMany(u => u.AssignedLaundryRequests)
             .HasForeignKey(l => l.AssignedWasherId)
             .OnDelete(DeleteBehavior.SetNull);
+
+            // Announcement -> User (many-to-one)
+            modelBuilder.Entity<Announcement>()
+                .HasOne(a => a.CreatedByStaff)
+                .WithMany(u => u.Announcements)
+                .HasForeignKey(a => a.CreatedByStaffId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

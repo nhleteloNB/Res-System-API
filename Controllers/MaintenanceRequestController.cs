@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using ResAPI.DTOs;
 using ResAPI.Models;
 using ResAPI.Services.Interfaces;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace ResAPI.Controllers
 {
@@ -49,8 +50,9 @@ namespace ResAPI.Controllers
             return Ok(request);
         }
 
+        [EnableRateLimiting("request")]
         [HttpPost]
-        [Authorize(Roles = "Admin,Manager")]
+        [AllowAnonymous]
         public async Task<IActionResult> Create(
             [FromBody] CreateMaintenanceRequestDTO dto)
         {

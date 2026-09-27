@@ -216,6 +216,8 @@ try
 
         var context = services.GetRequiredService<AppDbContext>();
 
+        await context.Database.MigrateAsync();
+
         await DbSeeder.SeedAsync(context);
     }
 

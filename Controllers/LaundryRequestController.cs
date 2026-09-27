@@ -50,8 +50,9 @@ namespace ResAPI.Controllers
             return Ok(request);
         }
 
-        [EnableRateLimiting("Request")]
+        [EnableRateLimiting("request")]
         [HttpPost]
+        [AllowAnonymous]
         public async Task<IActionResult> Create(
             [FromBody] CreateLaundryRequestDTO dto)
         {

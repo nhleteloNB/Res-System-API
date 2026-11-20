@@ -28,7 +28,7 @@ namespace ResAPI.Controllers
         }
 
         [HttpGet("{id:int}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> GetById(int id)
         {
             var unit = await _service.GetByIdAsync(id);
@@ -39,7 +39,7 @@ namespace ResAPI.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Create([FromBody] CreateUnitDTO dto)
         {
             var created = await _service.CreateAsync(dto);
@@ -47,7 +47,7 @@ namespace ResAPI.Controllers
         }
 
         [HttpPatch("{id:int}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Update(int id, [FromBody] UpdateUnitDTO dto)
         {
             var updated = await _service.UpdateAsync(id, dto);

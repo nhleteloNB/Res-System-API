@@ -50,9 +50,9 @@ namespace ResAPI.Controllers
             return Ok(request);
         }
 
+        [AllowAnonymous]
         [EnableRateLimiting("request")]
         [HttpPost]
-        [AllowAnonymous]
         public async Task<IActionResult> Create(
             [FromBody] CreateLaundryRequestDTO dto)
         {
@@ -106,6 +106,14 @@ namespace ResAPI.Controllers
             catch (UnauthorizedAccessException)
             {
                 return Forbid();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
             }
         }
 

@@ -19,6 +19,12 @@ namespace ResAPI.DTOs
         public UserRole Role { get; set; }
         public TechnicianTrade? Trade { get; set; }
         public bool IsActive { get; set; } = true;
+        public bool IsAvailable { get; set; } = true;
         public DateTime CreatedAt { get; set; }
+    }
+
+    public class SetAvailabilityDTO
+    {
+        public bool? IsAvailable { get; set; }
     }
 }

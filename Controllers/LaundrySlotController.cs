@@ -18,7 +18,7 @@ namespace ResAPI.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin,Manager")]
+        [Authorize(Roles = "Admin,Manager,Washer")]
         public async Task<IActionResult> GetAll(
             [FromQuery] int page = 1,
             [FromQuery] int pageSize = 10)
@@ -77,7 +77,7 @@ namespace ResAPI.Controllers
         }
 
         [HttpPatch("{id:int}")]
-        [Authorize(Roles = "Admin,Manager")]
+        [Authorize(Roles = "Admin,Manager,Washer")]
         public async Task<IActionResult> Update(
             int id,
             [FromBody] UpdateLaundrySlotDTO dto)

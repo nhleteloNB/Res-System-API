@@ -145,6 +145,12 @@ namespace ResAPI.Services
                         "Assigned user must be a technician.");
                 }
 
+                if (!technician.IsAvailable)
+                {
+                    throw new InvalidOperationException(
+                        $"{technician.FullName} is not available at the moment.");
+                }
+
                 request.AssignedTechnicianId = dto.AssignedTechnicianId;
                 request.AssignedAtUtc = DateTimeOffset.UtcNow;
             }

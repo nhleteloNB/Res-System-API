@@ -10,6 +10,7 @@ namespace ResAPI.Services.Interfaces
         Task<AnnouncementDTO?> GetByIdAsync(int id);
         Task<AnnouncementDTO> CreateAsync(CreateAnnouncementDTO dto);
         Task<AnnouncementDTO?> UpdateAsync(int id, UpdateAnnouncementDTO dto);
+        Task<bool> DeleteAsync(int id);
         Task<bool> ExistsAsync(int id);
     }
 }

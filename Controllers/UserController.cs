@@ -59,5 +59,30 @@ namespace ResAPI.Controllers
             return updated is null ? NotFound() : Ok(updated);
         }
 
+        [HttpGet("me")]
+        [Authorize(Roles = "Technician,Washer")]
+        public async Task<IActionResult> GetMe()
+        {
+            if (!int.TryParse(User.FindFirst("userId")?.Value, out var userId))
+                return Unauthorized();
+
+            var user = await _userService.GetByIdAsync(userId);
+            return user is null ? NotFound() : Ok(user);
+        }
+
+        [HttpPatch("me/availability")]
+        [Authorize(Roles = "Technician,Washer")]
+        public async Task<IActionResult> SetMyAvailability([FromBody] SetAvailabilityDTO dto)
+        {
+            if (!int.TryParse(User.FindFirst("userId")?.Value, out var userId))
+                return Unauthorized();
+
+            if (!dto.IsAvailable.HasValue)
+                return BadRequest(new { message = "isAvailable is required." });
+
+            var updated = await _userService.SetAvailabilityAsync(userId, dto.IsAvailable.Value);
+            return updated is null ? NotFound() : Ok(updated);
+        }
+
     }
 }

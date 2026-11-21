@@ -38,6 +38,7 @@ namespace ResAPI.Models
         public UserRole Role {get; set;}
         public TechnicianTrade? Trade {get; set;}
         public bool IsActive {get; set;} = true;
+        public bool IsAvailable {get; set;} = true;
         public DateTime CreatedAt {get; set;} = DateTime.UtcNow;
 
         public ICollection<MaintenanceRequest> AssignedRequests {get; set;} = new List<MaintenanceRequest>();

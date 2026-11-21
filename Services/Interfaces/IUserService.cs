@@ -9,6 +9,7 @@ namespace ResAPI.Services.Interfaces
         Task<PagedResult<UserDTO>> GetAllAsync(int page, int pageSize, string? currentRole);
         Task<UserDTO?> GetByIdAsync(int id);
         Task<UserDTO?> UpdateAsync(int id , UpdateUserDTO dto, UserRole currentUserRole);
+        Task<UserDTO?> SetAvailabilityAsync(int id, bool isAvailable);
         Task<bool> ExistsAsync(int id);
     }
 }

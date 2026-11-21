@@ -26,5 +26,7 @@ namespace ResAPI.DTOs
         public int Id {get; set;}
         public string UnitNumber { get; set; } = "";
         public string FloorLevel { get; set; } = "";
+        public bool HasAccessCode { get; set; }
+        public string? AccessCode { get; set; }
     }
 }

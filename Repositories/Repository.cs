@@ -29,6 +29,12 @@ namespace ResAPI.Repositories
             return entity;
         }
 
+        public async Task DeleteAsync(T entity)
+        {
+            _db.Set<T>().Remove(entity);
+            await _db.SaveChangesAsync();
+        }
+
         public async Task<bool> ExistsAsync(int id) =>
             await _db.Set<T>().FindAsync(id) is not null;
     }

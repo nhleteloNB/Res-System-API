@@ -50,6 +50,18 @@ namespace ResAPI.Services
             return ToDto(updated!);
         }
 
+        public async Task<UserDTO?> SetAvailabilityAsync(int id, bool isAvailable)
+        {
+            var user = await _repo.GetByIdUserAsync(id);
+            if (user is null) return null;
+
+            user.IsAvailable = isAvailable;
+
+            await _repo.UpdateAsync(user);
+            var updated = await _repo.GetByIdUserAsync(id);
+            return ToDto(updated!);
+        }
+
         public async Task<bool> ExistsAsync(int id) =>
             await _repo.ExistsAsync(id);
 
@@ -62,6 +74,7 @@ namespace ResAPI.Services
             Role = u.Role,
             Trade = u.Trade,
             IsActive = u.IsActive,
+            IsAvailable = u.IsAvailable,
             CreatedAt = u.CreatedAt
         };
     }

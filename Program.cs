@@ -64,6 +64,7 @@ try
     builder.Services.AddScoped<ILaundrySlotService, LaundrySlotService>();
     builder.Services.AddScoped<IInformationService, InformationService>();
     builder.Services.AddScoped<IAnnouncementService, AnnouncementService>();
+    builder.Services.AddScoped<ITrackingService, TrackingService>();
 
     //--JWT Authentication-----------------------------------------------------------
     var jwtSettings = builder.Configuration.GetSection("JwtSettings");
@@ -120,6 +121,16 @@ try
                 factory: _ => new FixedWindowRateLimiterOptions
                 {
                     PermitLimit = 5,
+                    Window = TimeSpan.FromMinutes(1),
+                    QueueLimit = 0
+                }));
+        
+        options.AddPolicy("track", context =>
+            RateLimitPartition.GetFixedWindowLimiter(
+                partitionKey: context.Connection.RemoteIpAddress?.ToString() ?? "anonymous",
+                factory: _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = 10,
                     Window = TimeSpan.FromMinutes(1),
                     QueueLimit = 0
                 }));

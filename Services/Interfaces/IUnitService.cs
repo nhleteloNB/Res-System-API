@@ -9,6 +9,8 @@ namespace ResAPI.Services.Interfaces
         Task<UnitDTO?> GetByIdAsync(int id);
         Task<UnitDTO> CreateAsync(CreateUnitDTO dto);
         Task<UnitDTO?> UpdateAsync(int id, UpdateUnitDTO dto);
+        Task<UnitDTO?> GetAccessCodeAsync(int id);
+        Task<UnitDTO?> ResetAccessCodeAsync(int id);
         Task<bool> ExistsAsync(int id);
     }
 }

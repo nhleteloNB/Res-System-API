@@ -63,6 +63,15 @@ namespace ResAPI.Services
             return ToDto(updated!);
         }
 
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var announcement = await _repo.GetByIdAnnouncementAsync(id);
+            if (announcement is null) return false;
+
+            await _repo.DeleteAsync(announcement);
+            return true;
+        }
+
         public async Task<bool> ExistsAsync(int id) =>
             await _repo.ExistsAsync(id);
 

@@ -59,5 +59,16 @@ namespace ResAPI.Controllers
 
             return Ok(updated);
         }
+
+        [HttpDelete("{id:int}")]
+        [Authorize(Roles = "Admin,Manager")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var deleted = await _service.DeleteAsync(id);
+            if (!deleted)
+                return NotFound(new { message = $"Announcement with id {id} was not found." });
+
+            return NoContent();
+        }
     }
 }

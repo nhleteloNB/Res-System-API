@@ -149,6 +149,12 @@ namespace ResAPI.Services
                         "Assigned user must be a washer.");
                 }
 
+                if (!washer.IsAvailable)
+                {
+                    throw new InvalidOperationException(
+                        $"{washer.FullName} is not available at the moment.");
+                }
+
                 request.AssignedWasherId = dto.AssignedWasherId;
             }
 
@@ -165,7 +171,7 @@ namespace ResAPI.Services
                 if (!slot.IsAvailable)
                 {
                     throw new InvalidOperationException(
-                        $"Washer {slot.WasherNumber} is currently unavailable.");
+                        $"Washer {slot.WasherNumber} is not available at the moment.");
                 }
 
                 request.SlotId = dto.SlotId;
